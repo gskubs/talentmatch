@@ -57,7 +57,8 @@ public class TriagemIAService {
         } catch (RegraDeNegocioException ex) {
             throw ex;
         } catch (Exception ex) {
-            throw new RegraDeNegocioException("Falha ao processar triagem com IA: " + ex.getMessage());
+            String detalhe = (ex.getCause() != null) ? ex.getCause().getMessage() : ex.getMessage();
+            throw new RegraDeNegocioException("Falha ao processar triagem com IA: " + detalhe);
         }
     }
 }
